@@ -1,0 +1,524 @@
+/**
+ * UI tokens — strict alignment with project DESIGN.md (Linear-inspired system).
+ * Dark-first: §2 surfaces, §3 Inter + cv01/ss03, §4 components, §5–6 spacing/radius/elevation.
+ */
+
+:root {
+  color-scheme: dark light;
+
+  /* §2 Background surfaces (dark-native) */
+  --bg-marketing: #08090a;
+  --bg-panel: #0f1011;
+  --bg-level3: #191a1b;
+  --bg-secondary: #28282c;
+
+  /* §2 Text */
+  --text-primary: #f7f8f8;
+  --text-secondary: #d0d6e0;
+  --text-tertiary: #8a8f98;
+  --text-quaternary: #62666d;
+
+  /* §2 Brand */
+  --brand-indigo: #5e6ad2;
+  --accent-violet: #7170ff;
+  --accent-hover: #828fff;
+
+  /* §2 Status (last-move highlight — success indicator §4) */
+  --status-success: #10b981;
+
+  /* §2 Borders */
+  --border-subtle: rgba(255, 255, 255, 0.05);
+  --border-standard: rgba(255, 255, 255, 0.08);
+  --line-tint: #141516;
+
+  /* §4 Cards — translucent on dark */
+  --surface-shell: rgba(255, 255, 255, 0.02);
+  --surface-panel: rgba(255, 255, 255, 0.04);
+
+  /* Board — wood face + lines (default dark UI around board) */
+  --board-bg: #191a1b;
+  --board-line: rgba(255, 255, 255, 0.08);
+  --board-face: #191a1b;
+  --stone-black: #010102;
+  --stone-white: #f7f8f8;
+  --stone-white-ring: rgba(255, 255, 255, 0.08);
+
+  /* §6 Focus / micro-depth */
+  --focus-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
+  --ring-elevated: rgba(0, 0, 0, 0.2) 0px 0px 0px 1px;
+  --shadow-toolbar: rgba(0, 0, 0, 0.03) 0px 1.2px 0px 0px;
+  --shadow-screenshot: rgba(0, 0, 0, 0.4) 0px 2px 4px;
+
+  /* §5 Spacing scale */
+  --sp-1: 1px;
+  --sp-4: 4px;
+  --sp-6: 6px;
+  --sp-7: 7px;
+  --sp-8: 8px;
+  --sp-11: 11px;
+  --sp-12: 12px;
+  --sp-14: 14px;
+  --sp-16: 16px;
+  --sp-19: 19px;
+  --sp-20: 20px;
+  --sp-22: 22px;
+  --sp-24: 24px;
+  --sp-28: 28px;
+  --sp-32: 32px;
+
+  /* §5 Radius */
+  --radius-comfortable: 6px;
+  --radius-card: 8px;
+  --radius-panel: 12px;
+
+  /* Typography stack §3 */
+  --font-sans: "Inter", "Inter Variable", -apple-system, system-ui, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    /* §2 Light mode neutrals */
+    --bg-marketing: #f7f8f8;
+    --bg-panel: #ffffff;
+    --bg-level3: #f3f4f5;
+    --bg-secondary: #f5f6f7;
+    --text-primary: #141516;
+    --text-secondary: #424245;
+    --text-tertiary: #6e6e73;
+    --text-quaternary: #86868b;
+    --border-subtle: #e6e6e6;
+    --border-standard: #d0d6e0;
+    --line-tint: #e6e6e6;
+    --surface-shell: #ffffff;
+    --surface-panel: #f5f6f7;
+    --board-bg: #ffffff;
+    --board-line: #d0d6e0;
+    --board-face: #ffffff;
+    --stone-black: #141516;
+    --stone-white: #ffffff;
+    --stone-white-ring: #d0d6e0;
+    --focus-shadow: rgba(0, 0, 0, 0.08) 0px 4px 12px;
+    --ring-elevated: rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
+    --shadow-toolbar: rgba(0, 0, 0, 0.04) 0px 1px 2px 0px;
+    --shadow-screenshot: rgba(0, 0, 0, 0.12) 0px 2px 8px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  font-family: var(--font-sans);
+  font-optical-sizing: auto;
+  /* §3 OpenType — non-negotiable per DESIGN.md §7 */
+  font-feature-settings: "cv01" 1, "ss03" 1;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: normal;
+  color: var(--text-primary);
+  background: var(--bg-marketing);
+}
+
+#app {
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  padding: var(--sp-12) var(--sp-14);
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+/* 单列占满视口高度，棋盘区 flex 吃剩余空间以完整显示 15 路 */
+.gomoku {
+  width: 100%;
+  max-width: min(100%, 560px);
+  height: 100%;
+  min-height: 0;
+  margin: 0 auto;
+}
+
+/* §4 Cards: translucent + standard border；内边距与留白 */
+.gomoku__shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--surface-shell);
+  border: 1px solid var(--border-standard);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--ring-elevated);
+  padding: var(--sp-16) var(--sp-16) var(--sp-14);
+}
+
+.gomoku__header {
+  flex: 0 0 auto;
+  text-align: center;
+  padding-bottom: var(--sp-2);
+}
+
+/* 标题与控件区留白 */
+.gomoku__title {
+  margin: 0 0 var(--sp-12);
+  font-size: 18px;
+  font-weight: 590;
+  line-height: 1.3;
+  letter-spacing: -0.22px;
+  color: var(--text-primary);
+}
+
+@media (min-width: 600px) {
+  .gomoku__title {
+    font-size: 20px;
+    font-weight: 590;
+    letter-spacing: -0.24px;
+  }
+}
+
+.gomoku__controls {
+  display: flex;
+  flex-flow: row wrap;
+  gap: var(--sp-12) var(--sp-20);
+  justify-content: center;
+  align-items: flex-end;
+  margin: 0 0 var(--sp-16);
+}
+
+.gomoku__field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-6);
+  text-align: left;
+}
+
+/* §3 Caption — 标签与正文层级 */
+.gomoku__label {
+  font-size: 13px;
+  font-weight: 510;
+  line-height: 1.4;
+  letter-spacing: -0.13px;
+  color: var(--text-secondary);
+}
+
+/* §4 Text Area — 触控与内边距适中 */
+.gomoku__select {
+  appearance: none;
+  font-family: var(--font-sans);
+  font-feature-settings: "cv01" 1, "ss03" 1;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: normal;
+  min-width: min(168px, 46vw);
+  min-height: 40px;
+  padding: var(--sp-8) var(--sp-12);
+  padding-right: 32px;
+  border-radius: var(--radius-comfortable);
+  border: 1px solid var(--border-standard);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text-secondary);
+  box-shadow: var(--shadow-toolbar);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23d0d6e0' d='M1 1.5 6 6.5 11 1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+
+@media (prefers-color-scheme: light) {
+  .gomoku__select {
+    background-color: #ffffff;
+    color: var(--text-primary);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23424245' d='M1 1.5 6 6.5 11 1.5'/%3E%3C/svg%3E");
+  }
+}
+
+.gomoku__select:hover:not(:disabled) {
+  background-color: var(--surface-panel);
+}
+
+.gomoku__select:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-shadow), 0 0 0 2px var(--bg-level3), 0 0 0 4px var(--accent-violet);
+}
+
+.gomoku__select:disabled {
+  color: var(--text-quaternary);
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+/* 状态 + 主按钮：与棋盘之间的呼吸间距 */
+.gomoku__meta-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--sp-14);
+  margin: 0 0 var(--sp-12);
+  padding-top: var(--sp-4);
+  text-align: left;
+}
+
+.gomoku__status {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.14px;
+  color: var(--text-tertiary);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.gomoku__meta-row .gomoku__btn {
+  flex: 0 0 auto;
+}
+
+/* §4 Primary Brand — #5e6ad2, #fff, 8px 16px, 6px r, hover #828fff */
+.gomoku__btn {
+  font-family: var(--font-sans);
+  font-feature-settings: "cv01" 1, "ss03" 1;
+  font-size: 13px;
+  font-weight: 510;
+  line-height: 1.4;
+  letter-spacing: normal;
+  border: none;
+  cursor: pointer;
+  border-radius: var(--radius-comfortable);
+  transition: background-color 0.12s ease, transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.gomoku__btn--primary {
+  background: var(--brand-indigo);
+  color: #ffffff;
+  padding: var(--sp-8) var(--sp-16);
+}
+
+.gomoku__btn--primary:hover {
+  background: var(--accent-hover);
+}
+
+.gomoku__btn--primary:active {
+  transform: scale(0.98);
+}
+
+.gomoku__btn--primary:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-shadow), 0 0 0 2px var(--bg-marketing), 0 0 0 4px var(--accent-violet);
+}
+
+/* 棋盘容器：占满 shell 剩余高度，与边缘留白 */
+.gomoku__board-panel {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  margin-top: var(--sp-4);
+  padding: var(--sp-12) var(--sp-14);
+  border-radius: var(--radius-panel);
+  background: var(--bg-level3);
+  border: 1px solid var(--border-subtle);
+  box-shadow: rgba(0, 0, 0, 0.2) 0px 0px 12px 0px inset;
+}
+
+@media (prefers-color-scheme: light) {
+  .gomoku__board-panel {
+    box-shadow: none;
+    border-color: var(--border-standard);
+  }
+}
+
+.gomoku__board-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  overflow: hidden;
+  container-type: size;
+}
+
+/* 棋盘：外廓 16×cell（含半格边距）；默认在容器内完整可见 */
+.gomoku__board {
+  --cell: clamp(14px, min(5.8vw, 10dvh), 44px);
+  display: grid;
+  grid-template-columns: repeat(15, var(--cell));
+  grid-template-rows: repeat(15, var(--cell));
+  width: calc(15 * var(--cell));
+  height: calc(15 * var(--cell));
+  max-width: 100%;
+  max-height: 100%;
+  background-size: var(--cell) var(--cell), var(--cell) var(--cell), 100% 100%;
+  background-position: calc(var(--cell) / 2 - 0.5px) calc(var(--cell) / 2 - 0.5px),
+    calc(var(--cell) / 2 - 0.5px) calc(var(--cell) / 2 - 0.5px), 0 0;
+  background-repeat: repeat, repeat, no-repeat;
+  border-radius: var(--radius-card);
+  padding: calc(var(--cell) / 2);
+  gap: 0;
+}
+
+@supports (width: 1cqmin) {
+  .gomoku__board {
+    --cell: min(
+      44px,
+      max(14px, calc((min(100cqw, 100cqh) - 4px) / 16))
+    );
+  }
+}
+
+.gomoku__board--wood {
+  --board-face: #b8956a;
+  background-color: #b88958;
+  background-image: linear-gradient(rgba(42, 28, 18, 0.38) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(42, 28, 18, 0.38) 1px, transparent 1px),
+    linear-gradient(
+      122deg,
+      rgba(255, 235, 210, 0.22) 0%,
+      transparent 46%,
+      rgba(0, 0, 0, 0.1) 100%
+    );
+  border: 1px solid rgba(55, 38, 26, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 4px 20px rgba(0, 0, 0, 0.38);
+}
+
+@media (prefers-color-scheme: light) {
+  .gomoku__board--wood {
+    --board-face: #e3cfae;
+    background-color: #e8d6ba;
+    background-image: linear-gradient(rgba(95, 70, 48, 0.34) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(95, 70, 48, 0.34) 1px, transparent 1px),
+      linear-gradient(
+        122deg,
+        rgba(255, 255, 255, 0.55) 0%,
+        transparent 52%,
+        rgba(180, 150, 110, 0.18) 100%
+      );
+    border: 1px solid rgba(120, 90, 62, 0.3);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), var(--shadow-screenshot);
+  }
+}
+
+.cell {
+  width: var(--cell);
+  height: var(--cell);
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.cell:disabled {
+  cursor: default;
+}
+
+.cell:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-shadow), 0 0 0 2px var(--board-face), 0 0 0 4px var(--accent-violet);
+  z-index: 1;
+}
+
+.cell--black::after,
+.cell--white::after {
+  content: "";
+  width: calc(var(--cell) * 0.72);
+  height: calc(var(--cell) * 0.72);
+  border-radius: 50%;
+}
+
+.cell--black::after {
+  background: var(--stone-black);
+  box-shadow: var(--shadow-screenshot);
+}
+
+.cell--white::after {
+  background: var(--stone-white);
+  border: 1px solid var(--stone-white-ring);
+  box-shadow: var(--shadow-screenshot);
+}
+
+/* §4 Success pill semantic for last move — #10b981 ring */
+.cell--last::after {
+  box-shadow: 0 0 0 2px var(--status-success), var(--shadow-screenshot);
+}
+
+/* 终局 Toast — 与 DESIGN 深色面、标准边、品牌左条一致 */
+.toast {
+  position: fixed;
+  z-index: 10000;
+  left: 50%;
+  bottom: max(var(--sp-24), env(safe-area-inset-bottom, 0px));
+  max-width: min(90vw, 360px);
+  padding: var(--sp-12) var(--sp-16);
+  border-radius: var(--radius-card);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv01" 1, "ss03" 1;
+  font-size: 15px;
+  font-weight: 510;
+  line-height: 1.4;
+  letter-spacing: -0.165px;
+  text-align: center;
+  color: var(--text-primary);
+  background: var(--bg-level3);
+  border: 1px solid var(--border-standard);
+  box-shadow: var(--focus-shadow), var(--shadow-screenshot);
+  transform: translate(-50%, 10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.toast--visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.toast--win {
+  border-left: 3px solid var(--brand-indigo);
+  padding-left: 13px;
+}
+
+.toast--draw {
+  border-left: 3px solid var(--text-tertiary);
+  padding-left: 13px;
+}
+
+@media (prefers-color-scheme: light) {
+  .toast {
+    background: var(--bg-panel);
+    color: var(--text-primary);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    transition: none;
+  }
+}
